@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pink Neon Media Gallery</title>
+    <title>Rahidənin Şəxsi Zonası</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Montserrat:wght@400;700&display=swap');
         
         :root {
             --neon-pink: #ff2d75;
             --dark-pink: #1a0011;
             --light-pink: #ff66b3;
+            --purple: #d400ff;
             --glow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 30px var(--neon-pink);
+            --purple-glow: 0 0 10px var(--purple), 0 0 20px var(--purple), 0 0 30px var(--purple);
         }
         
         * {
@@ -31,6 +33,94 @@
             overflow-x: hidden;
         }
         
+        /* Login Screen Styles */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 0, 17, 0.9);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s;
+        }
+        
+        .login-container {
+            background-color: rgba(255, 45, 117, 0.2);
+            border: 2px solid var(--neon-pink);
+            border-radius: 15px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--glow);
+            animation: pulse 2s infinite;
+        }
+        
+        .login-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--neon-pink);
+            text-shadow: var(--glow);
+            margin-bottom: 30px;
+            animation: titleFloat 3s infinite;
+        }
+        
+        .login-input {
+            background-color: rgba(255, 102, 179, 0.2);
+            border: 1px solid var(--neon-pink);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 25px;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .login-input:focus {
+            box-shadow: 0 0 15px var(--neon-pink), 0 0 20px var(--purple);
+            border: 1px solid var(--purple);
+        }
+        
+        .login-btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--light-pink));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 45, 117, 0.5);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--neon-pink);
+        }
+        
+        .login-error {
+            color: #ff0000;
+            margin-top: 15px;
+            text-shadow: 0 0 5px #ff0000;
+            height: 20px;
+        }
+        
+        /* Main Content Styles (hidden by default) */
+        .main-content {
+            display: none;
+        }
+        
         .header {
             text-align: center;
             padding: 30px 0;
@@ -38,14 +128,24 @@
             animation: pulse 2s infinite alternate;
         }
         
-        .header h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: 4rem;
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
             color: var(--neon-pink);
             text-shadow: var(--glow);
-            margin-bottom: 20px;
+            margin-bottom: 5px;
             position: relative;
             display: inline-block;
+            animation: titleFloat 4s ease-in-out infinite;
+        }
+        
+        .subtitle {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: var(--purple);
+            text-shadow: var(--purple-glow);
+            margin-top: -10px;
+            animation: subtitleShine 3s ease-in-out infinite;
         }
         
         .header h1::before, .header h1::after {
@@ -70,10 +170,11 @@
             content: '';
             display: block;
             height: 3px;
-            background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
-            margin: 10px auto;
+            background: linear-gradient(90deg, transparent, var(--neon-pink), var(--purple), transparent);
+            margin: 20px auto;
             width: 80%;
             box-shadow: var(--glow);
+            animation: borderFlow 4s linear infinite;
         }
         
         .gallery-container {
@@ -95,14 +196,15 @@
             box-shadow: 0 0 15px rgba(255, 45, 117, 0.5);
             transition: transform 0.3s, box-shadow 0.3s;
             border: 2px solid transparent;
-            animation: fadeIn 1s forwards;
+            animation: fadeIn 1s forwards, itemFloat 6s ease-in-out infinite;
             opacity: 0;
         }
         
         .media-item:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 25px var(--neon-pink);
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 0 25px var(--neon-pink), 0 0 35px var(--purple);
             border: 2px solid var(--neon-pink);
+            animation: itemHover 0.5s forwards;
         }
         
         .media-item::before {
@@ -113,7 +215,7 @@
             right: -2px;
             bottom: -2px;
             border-radius: 10px;
-            background: linear-gradient(45deg, var(--neon-pink), var(--light-pink), var(--neon-pink));
+            background: linear-gradient(45deg, var(--neon-pink), var(--light-pink), var(--purple), var(--neon-pink));
             z-index: -1;
             opacity: 0;
             transition: opacity 0.3s;
@@ -121,14 +223,48 @@
         
         .media-item:hover::before {
             opacity: 1;
-            animation: borderGlow 2s infinite;
+            animation: borderGlow 2s infinite, rainbowBorder 4s linear infinite;
         }
         
-        .media-item img, .media-item video {
+        .media-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s;
+        }
+        
+        .media-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            z-index: 2;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+        
+        .delete-btn:hover {
+            background-color: rgba(255, 0, 0, 1);
+            transform: scale(1.2) rotate(180deg);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 1);
+        }
+        
+        .media-item:hover .delete-btn {
+            display: block;
+            animation: btnPulse 1.5s infinite;
         }
         
         .upload-section {
@@ -141,7 +277,13 @@
             box-shadow: var(--glow);
             text-align: center;
             backdrop-filter: blur(5px);
-            animation: pulse 3s infinite;
+            animation: sectionFloat 5s ease-in-out infinite;
+            transition: all 0.5s;
+        }
+        
+        .upload-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--neon-pink), 0 15px 40px var(--purple);
         }
         
         .upload-section h2 {
@@ -149,6 +291,7 @@
             margin-bottom: 20px;
             font-size: 1.8rem;
             text-shadow: 0 0 5px var(--neon-pink);
+            animation: textColorChange 5s infinite;
         }
         
         .password-input {
@@ -161,11 +304,13 @@
             margin: 10px 0;
             font-size: 1rem;
             outline: none;
-            transition: box-shadow 0.3s;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 45, 117, 0.3);
         }
         
         .password-input:focus {
-            box-shadow: 0 0 10px var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink), 0 0 20px var(--purple);
+            border: 1px solid var(--purple);
         }
         
         .upload-btn {
@@ -178,18 +323,39 @@
             font-size: 1rem;
             font-weight: bold;
             margin-top: 15px;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             text-transform: uppercase;
             letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 45, 117, 0.4);
+            position: relative;
+            overflow: hidden;
         }
         
         .upload-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 45, 117, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--neon-pink);
+            animation: btnShine 1.5s infinite;
         }
         
         .upload-btn:active {
             transform: translateY(1px);
+        }
+        
+        .upload-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent, transparent, transparent,
+                rgba(255,255,255,0.1),
+                transparent, transparent, transparent
+            );
+            transform: rotate(30deg);
+            animation: btnLight 3s infinite;
         }
         
         .file-input {
@@ -205,11 +371,32 @@
             cursor: pointer;
             margin: 10px 0;
             transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(255, 45, 117, 0.3);
+            position: relative;
+            overflow: hidden;
         }
         
         .file-label:hover {
-            background: linear-gradient(45deg, var(--light-pink), var(--neon-pink));
-            box-shadow: 0 0 15px var(--neon-pink);
+            background: linear-gradient(45deg, var(--light-pink), var(--purple));
+            box-shadow: 0 0 25px var(--neon-pink);
+            animation: labelPulse 1.5s infinite;
+        }
+        
+        .file-label::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent, transparent, transparent,
+                rgba(255,255,255,0.2),
+                transparent, transparent, transparent
+            );
+            transform: rotate(30deg);
+            animation: labelLight 4s infinite;
         }
         
         .sticker {
@@ -219,30 +406,53 @@
             z-index: 10;
             pointer-events: none;
             animation: float 5s infinite ease-in-out;
+            filter: drop-shadow(0 0 5px var(--neon-pink));
         }
         
         .sticker-1 {
             top: 10%;
             left: 5%;
             animation-delay: 0s;
+            animation-name: float, stickerRotate;
+            animation-duration: 5s, 8s;
         }
         
         .sticker-2 {
             top: 70%;
             left: 80%;
             animation-delay: 1s;
+            animation-name: float, stickerScale;
+            animation-duration: 6s, 4s;
         }
         
         .sticker-3 {
             top: 20%;
             left: 85%;
             animation-delay: 2s;
+            animation-name: float, stickerRotate;
+            animation-duration: 7s, 10s;
         }
         
         .sticker-4 {
             top: 80%;
             left: 10%;
             animation-delay: 3s;
+            animation-name: float, stickerScale;
+            animation-duration: 8s, 6s;
+        }
+        
+        .password-status {
+            margin-top: 15px;
+            color: var(--neon-pink);
+            font-weight: bold;
+            min-height: 20px;
+            text-shadow: 0 0 5px var(--neon-pink);
+            animation: textFade 2s infinite;
+        }
+        
+        .password-status.correct {
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
         }
         
         @keyframes pulse {
@@ -277,6 +487,15 @@
             }
         }
         
+        @keyframes rainbowBorder {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+        
         @keyframes float {
             0% {
                 transform: translateY(0) rotate(0deg);
@@ -286,6 +505,154 @@
             }
             100% {
                 transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        @keyframes titleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes subtitleShine {
+            0% {
+                text-shadow: var(--purple-glow);
+            }
+            50% {
+                text-shadow: 0 0 20px var(--purple), 0 0 40px var(--purple), 0 0 60px var(--purple);
+            }
+            100% {
+                text-shadow: var(--purple-glow);
+            }
+        }
+        
+        @keyframes borderFlow {
+            0% {
+                background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+            }
+            50% {
+                background: linear-gradient(90deg, transparent, var(--purple), transparent);
+            }
+            100% {
+                background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+            }
+        }
+        
+        @keyframes itemFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes itemHover {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+        
+        @keyframes btnPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 20px rgba(255, 0, 0, 1);
+            }
+        }
+        
+        @keyframes btnShine {
+            0% {
+                box-shadow: 0 5px 15px rgba(255, 45, 117, 0.4);
+            }
+            50% {
+                box-shadow: 0 10px 30px var(--neon-pink);
+            }
+            100% {
+                box-shadow: 0 5px 15px rgba(255, 45, 117, 0.4);
+            }
+        }
+        
+        @keyframes btnLight {
+            0% {
+                transform: translateX(-100%) rotate(30deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(30deg);
+            }
+        }
+        
+        @keyframes labelPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes labelLight {
+            0% {
+                transform: translateX(-100%) rotate(30deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(30deg);
+            }
+        }
+        
+        @keyframes stickerRotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(15deg);
+            }
+        }
+        
+        @keyframes stickerScale {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        @keyframes textColorChange {
+            0%, 100% {
+                color: var(--neon-pink);
+                text-shadow: 0 0 5px var(--neon-pink);
+            }
+            50% {
+                color: var(--purple);
+                text-shadow: 0 0 5px var(--purple);
+            }
+        }
+        
+        @keyframes textFade {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes sectionFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
             }
         }
         
@@ -299,8 +666,12 @@
         
         /* Responsive adjustments */
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2.5rem;
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
             }
             
             .media-item {
@@ -311,68 +682,211 @@
             .password-input {
                 width: 90%;
             }
+            
+            .login-title {
+                font-size: 2rem;
+            }
+            
+            .login-input {
+                padding: 12px 15px;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Stickers -->
-    <img src="https://cdn-icons-png.flaticon.com/512/4322/4322991.png" class="sticker sticker-1" alt="Heart Sticker">
-    <img src="https://cdn-icons-png.flaticon.com/512/595/595717.png" class="sticker sticker-2" alt="Star Sticker">
-    <img src="https://cdn-icons-png.flaticon.com/512/8014/8014953.png" class="sticker sticker-3" alt="Flower Sticker">
-    <img src="https://cdn-icons-png.flaticon.com/512/8014/8014953.png" class="sticker sticker-4" alt="Flower Sticker">
-    
-    <div class="header">
-        <h1>Pink Neon Gallery</h1>
-    </div>
-    
-    <div class="gallery-container" id="gallery">
-        <!-- Sample media items - these would be populated dynamically -->
-        <div class="media-item">
-            <img src="https://source.unsplash.com/random/300x300/?pink" alt="Sample Image">
-        </div>
-        <div class="media-item">
-            <video controls>
-                <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="media-item">
-            <img src="https://source.unsplash.com/random/300x300/?neon" alt="Sample Image">
-        </div>
-        <div class="media-item">
-            <img src="https://source.unsplash.com/random/300x300/?girl" alt="Sample Image">
-        </div>
-        <div class="media-item">
-            <video controls>
-                <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="media-item">
-            <img src="https://source.unsplash.com/random/300x300/?pink,neon" alt="Sample Image">
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-title">Rahidənin Şəxsi Zonası</div>
+            <input type="password" class="login-input" id="loginPassword" placeholder="Parolu daxil edin">
+            <div class="login-error" id="loginError"></div>
+            <button class="login-btn" id="loginBtn">Daxil ol</button>
         </div>
     </div>
     
-    <div class="upload-section">
-        <h2>Upload Media</h2>
-        <input type="password" class="password-input" id="uploadPassword" placeholder="Enter upload password">
-        <input type="file" id="mediaUpload" class="file-input" accept="image/*, video/*" multiple>
-        <label for="mediaUpload" class="file-label">Choose Files</label>
-        <button class="upload-btn" id="uploadBtn">Upload</button>
+    <!-- Main Content (hidden by default) -->
+    <div class="main-content" id="mainContent">
+        <!-- Stickers -->
+        <img src="https://cdn-icons-png.flaticon.com/512/4322/4322991.png" class="sticker sticker-1" alt="Heart Sticker">
+        <img src="https://cdn-icons-png.flaticon.com/512/595/595717.png" class="sticker sticker-2" alt="Star Sticker">
+        <img src="https://cdn-icons-png.flaticon.com/512/8014/8014953.png" class="sticker sticker-3" alt="Flower Sticker">
+        <img src="https://cdn-icons-png.flaticon.com/512/8014/8014953.png" class="sticker sticker-4" alt="Flower Sticker">
+        
+        <div class="header">
+            <h1 class="main-title">Rahidənin Şəxsi Zonası</h1>
+            <div class="subtitle">İnista:_rahigibiii</div>
+        </div>
+        
+        <div class="gallery-container" id="gallery">
+            <!-- Sample media items - these would be populated dynamically -->
+            <div class="media-item">
+                <button class="delete-btn">×</button>
+                <img src="https://source.unsplash.com/random/300x300/?pink" alt="Sample Image">
+            </div>
+            <div class="media-item">
+                <button class="delete-btn">×</button>
+                <img src="https://source.unsplash.com/random/300x300/?neon" alt="Sample Image">
+            </div>
+            <div class="media-item">
+                <button class="delete-btn">×</button>
+                <img src="https://source.unsplash.com/random/300x300/?girl" alt="Sample Image">
+            </div>
+            <div class="media-item">
+                <button class="delete-btn">×</button>
+                <img src="https://source.unsplash.com/random/300x300/?pink,neon" alt="Sample Image">
+            </div>
+        </div>
+        
+        <div class="upload-section">
+            <h2>Şəkil Yüklə</h2>
+            <input type="password" class="password-input" id="uploadPassword" placeholder="Şifrəni daxil edin">
+            <div class="password-status" id="passwordStatus"></div>
+            <input type="file" id="mediaUpload" class="file-input" accept="image/*" multiple>
+            <label for="mediaUpload" class="file-label">Şəkil Seç</label>
+            <button class="upload-btn" id="uploadBtn">Yüklə</button>
+            <button class="upload-btn" id="enableDeleteBtn" style="display: none; background: linear-gradient(45deg, #ff0000, #ff6666);">Silinmə Modu</button>
+        </div>
     </div>
     
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Login elements
+            const loginScreen = document.getElementById('loginScreen');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginPassword = document.getElementById('loginPassword');
+            const loginError = document.getElementById('loginError');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Main content elements
             const uploadBtn = document.getElementById('uploadBtn');
+            const enableDeleteBtn = document.getElementById('enableDeleteBtn');
             const passwordInput = document.getElementById('uploadPassword');
+            const passwordStatus = document.getElementById('passwordStatus');
             const mediaUpload = document.getElementById('mediaUpload');
             const gallery = document.getElementById('gallery');
             
-            // Correct password (you should use more secure methods in production)
-            const correctPassword = "pink123";
+            // Correct passwords
+            const loginCorrectPassword = "rakun";
+            const uploadCorrectPassword = "pink123";
+            let deleteModeEnabled = false;
+            
+            // Handle login
+            loginBtn.addEventListener('click', function() {
+                if (loginPassword.value === loginCorrectPassword) {
+                    // Hide login screen with fade out
+                    loginScreen.style.opacity = '0';
+                    
+                    // Show main content after fade out completes
+                    setTimeout(() => {
+                        loginScreen.style.display = 'none';
+                        mainContent.style.display = 'block';
+                    }, 500);
+                } else {
+                    loginError.textContent = "Yanlış parol!";
+                    loginPassword.style.borderColor = "#ff0000";
+                    loginPassword.style.boxShadow = "0 0 10px #ff0000";
+                    
+                    // Shake animation for wrong password
+                    loginContainer.style.animation = 'none';
+                    void loginContainer.offsetWidth; // Trigger reflow
+                    loginContainer.style.animation = 'shake 0.5s';
+                }
+            });
+            
+            // Allow login on Enter key
+            loginPassword.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+            
+            // Reset error when typing
+            loginPassword.addEventListener('input', function() {
+                loginError.textContent = "";
+                loginPassword.style.borderColor = "var(--neon-pink)";
+                loginPassword.style.boxShadow = "0 0 10px var(--neon-pink)";
+            });
+            
+            // Check upload password when typing
+            passwordInput.addEventListener('input', function() {
+                if (passwordInput.value === uploadCorrectPassword) {
+                    passwordStatus.textContent = "✓ Doğru şifrə";
+                    passwordStatus.classList.add('correct');
+                    enableDeleteBtn.style.display = "inline-block";
+                } else {
+                    passwordStatus.textContent = "";
+                    passwordStatus.classList.remove('correct');
+                    enableDeleteBtn.style.display = "none";
+                    disableDeleteMode();
+                }
+            });
+            
+            // Toggle delete mode
+            enableDeleteBtn.addEventListener('click', function() {
+                deleteModeEnabled = !deleteModeEnabled;
+                
+                if (deleteModeEnabled) {
+                    enableDeleteBtn.textContent = "Silinmə Modu Aktiv";
+                    enableDeleteBtn.style.background = "linear-gradient(45deg, #00ff00, #66ff66)";
+                    showAllDeleteButtons();
+                } else {
+                    enableDeleteBtn.textContent = "Silinmə Modu";
+                    enableDeleteBtn.style.background = "linear-gradient(45deg, #ff0000, #ff6666)";
+                    hideAllDeleteButtons();
+                }
+            });
+            
+            // Show all delete buttons
+            function showAllDeleteButtons() {
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.style.display = 'block';
+                    btn.style.animation = 'btnPulse 1.5s infinite';
+                });
+            }
+            
+            // Hide all delete buttons
+            function hideAllDeleteButtons() {
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.style.display = 'none';
+                    btn.style.animation = 'none';
+                });
+            }
+            
+            // Disable delete mode
+            function disableDeleteMode() {
+                deleteModeEnabled = false;
+                enableDeleteBtn.textContent = "Silinmə Modu";
+                enableDeleteBtn.style.background = "linear-gradient(45deg, #ff0000, #ff6666)";
+                hideAllDeleteButtons();
+            }
+            
+            // Handle delete button clicks
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-btn')) {
+                    if (deleteModeEnabled) {
+                        if (confirm('Bu şəkili silmək istədiyinizə əminsiniz?')) {
+                            // Add delete animation
+                            e.target.parentElement.style.animation = 'fadeIn 0.5s reverse forwards';
+                            setTimeout(() => {
+                                e.target.parentElement.remove();
+                            }, 500);
+                        }
+                    } else {
+                        alert('Silinmə modunu aktivləşdirmək üçün doğru şifrəni daxil edib "Silinmə Modu" düyməsini basın');
+                    }
+                }
+            });
             
             uploadBtn.addEventListener('click', function() {
-                if (passwordInput.value === correctPassword) {
+                if (passwordInput.value === uploadCorrectPassword) {
                     if (mediaUpload.files.length > 0) {
                         Array.from(mediaUpload.files).forEach(file => {
+                            if (!file.type.startsWith('image/')) {
+                                alert('Yalnız şəkil faylları qəbul edilir!');
+                                return;
+                            }
+
                             const reader = new FileReader();
                             
                             reader.onload = function(e) {
@@ -380,34 +894,77 @@
                                 mediaItem.className = 'media-item';
                                 mediaItem.style.animationDelay = (Math.random() * 0.5) + 's';
                                 
-                                if (file.type.startsWith('image/')) {
-                                    const img = document.createElement('img');
-                                    img.src = e.target.result;
-                                    mediaItem.appendChild(img);
-                                } else if (file.type.startsWith('video/')) {
-                                    const video = document.createElement('video');
-                                    video.src = e.target.result;
-                                    video.controls = true;
-                                    mediaItem.appendChild(video);
+                                // Add delete button
+                                const deleteBtn = document.createElement('button');
+                                deleteBtn.className = 'delete-btn';
+                                deleteBtn.textContent = '×';
+                                deleteBtn.style.display = deleteModeEnabled ? 'block' : 'none';
+                                if (deleteModeEnabled) {
+                                    deleteBtn.style.animation = 'btnPulse 1.5s infinite';
                                 }
+                                mediaItem.appendChild(deleteBtn);
+                                
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                mediaItem.appendChild(img);
                                 
                                 gallery.appendChild(mediaItem);
+                                
+                                // Scroll to the new item
+                                setTimeout(() => {
+                                    mediaItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                }, 100);
                             };
                             
-                            if (file.type.startsWith('image/')) {
-                                reader.readAsDataURL(file);
-                            } else if (file.type.startsWith('video/')) {
-                                reader.readAsDataURL(file);
-                            }
+                            reader.readAsDataURL(file);
                         });
                         
-                        alert('Files uploaded successfully!');
+                        // Show success message with animation
+                        const successMsg = document.createElement('div');
+                        successMsg.textContent = 'Şəkillər uğurla yükləndi!';
+                        successMsg.style.position = 'fixed';
+                        successMsg.style.top = '20px';
+                        successMsg.style.left = '50%';
+                        successMsg.style.transform = 'translateX(-50%)';
+                        successMsg.style.backgroundColor = 'rgba(0, 255, 0, 0.8)';
+                        successMsg.style.color = 'white';
+                        successMsg.style.padding = '15px 30px';
+                        successMsg.style.borderRadius = '25px';
+                        successMsg.style.boxShadow = '0 0 20px rgba(0, 255, 0, 0.8)';
+                        successMsg.style.zIndex = '1000';
+                        successMsg.style.animation = 'fadeIn 0.5s, fadeIn 0.5s reverse 2.5s forwards';
+                        document.body.appendChild(successMsg);
+                        
+                        // Remove message after animation
+                        setTimeout(() => {
+                            successMsg.remove();
+                        }, 3000);
+                        
                         mediaUpload.value = '';
                     } else {
-                        alert('Please select files to upload first!');
+                        alert('Yükləmək üçün şəkil seçin!');
                     }
                 } else {
-                    alert('Incorrect password!');
+                    // Show error message with animation
+                    const errorMsg = document.createElement('div');
+                    errorMsg.textContent = 'Yanlış şifrə!';
+                    errorMsg.style.position = 'fixed';
+                    errorMsg.style.top = '20px';
+                    errorMsg.style.left = '50%';
+                    errorMsg.style.transform = 'translateX(-50%)';
+                    errorMsg.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+                    errorMsg.style.color = 'white';
+                    errorMsg.style.padding = '15px 30px';
+                    errorMsg.style.borderRadius = '25px';
+                    errorMsg.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.8)';
+                    errorMsg.style.zIndex = '1000';
+                    errorMsg.style.animation = 'fadeIn 0.5s, fadeIn 0.5s reverse 2.5s forwards';
+                    document.body.appendChild(errorMsg);
+                    
+                    // Remove message after animation
+                    setTimeout(() => {
+                        errorMsg.remove();
+                    }, 3000);
                 }
             });
             
@@ -427,6 +984,32 @@
             
             window.addEventListener('scroll', checkScroll);
             checkScroll(); // Run once on load
+            
+            // Add floating effect to stickers on mouse move
+            document.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                document.querySelectorAll('.sticker').forEach((sticker, index) => {
+                    const offsetX = (x - 0.5) * 40;
+                    const offsetY = (y - 0.5) * 40;
+                    const delay = index * 0.1;
+                    
+                    sticker.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${offsetX}deg)`;
+                });
+            });
+            
+            // Shake animation for login container
+            const loginContainer = document.querySelector('.login-container');
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                    20%, 40%, 60%, 80% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
 </body>
